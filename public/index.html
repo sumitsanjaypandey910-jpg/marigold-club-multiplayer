@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marigold Club</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main>
+<header><div><h1>Marigold Club</h1><small>Play chips only</small></div><div id="wallet" hidden><b id="bal"></b><small id="who"></small></div></header>
+<p id="note" role="status"></p>
+
+<form id="auth">
+  <label>Name<input name="name" autocomplete="username" required></label>
+  <label>Password (10 or more characters)<input name="password" type="password" autocomplete="current-password" required></label>
+  <label>Date of birth (new accounts only)<input name="dob" type="date"></label>
+  <div class="row"><button class="go" value="login">Sign in</button><button value="register">Create account</button></div>
+</form>
+
+<div id="app" hidden>
+  <nav class="row" id="tabs"></nav>
+  <div class="row" id="chipbar"><small>Chip value</small></div>
+
+  <section data-tab="Roulette">
+    <p class="row"><b id="clock"></b><small id="online"></small></p>
+    <p id="result" class="big"></p>
+    <div id="history" class="row"></div>
+    <div id="grid"></div><div id="outside"></div>
+    <h2>Bets this round</h2><ul id="tablebets"></ul>
+  </section>
+
+  <section data-tab="Slots">
+    <div id="reels"><div>7</div><div>7</div><div>7</div></div>
+    <p id="boost" class="row"></p>
+    <button class="go" id="spin">Spin</button>
+    <small>Three of a kind: 7 pays 187×, BAR 60×, ★ 20×, ♣ 12×, ♦ 6×, ♥ 5×. Exactly two ♥ pays 2×. Long-run return 70%: on average the house keeps 30 of every 100 coins staked.</small>
+  </section>
+
+  <section data-tab="Blackjack">
+    <small>Dealer <span id="dt"></span></small><div class="hand" id="dh"></div>
+    <div class="hand" id="ph"></div><small>You <span id="pt"></span></small>
+    <div class="row"><button class="go" data-bj="deal">Deal</button><button data-bj="hit">Hit</button><button data-bj="stand">Stand</button><button data-bj="double">Double</button></div>
+    <small>Six decks. Dealer stands on all 17s. Blackjack pays 3 to 2.</small>
+  </section>
+
+  <section data-tab="Account">
+    <p id="limits"></p>
+    <form id="limitform" class="row"><label>Daily loss limit (chips)<input name="limit" type="number" min="0" step="10"></label><button>Save limit</button></form>
+    <small>Lower limits apply at once. Higher or removed limits apply after 24 hours.</small>
+    <div class="row"><label>Take a break<select id="days"><option value="1">1 day</option><option value="7">7 days</option><option value="30">30 days</option><option value="180">6 months</option></select></label><button id="exclude">Start break</button></div>
+    <small>A break can't be cancelled once it starts.</small>
+    <button id="loadhistory">Show my last 50 transactions</button><div class="scroll"><table id="txs"></table></div>
+    <button id="logout">Sign out</button>
+  </section>
+
+  <section data-tab="Admin">
+    <button id="loadusers">Refresh players</button><div class="scroll"><table id="users"></table></div>
+  </section>
+</div>
+</main>
+<script src="/app.js"></script>
+</body></html>

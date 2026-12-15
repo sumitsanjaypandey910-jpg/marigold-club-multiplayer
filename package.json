@@ -1,0 +1,2 @@
+{ "name": "marigold-club", "version": "0.1.0", "private": true, "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node src/server.js", "test": "node --test test/*.test.js", "load": "node scripts/load-test.js" } }
